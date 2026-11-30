@@ -264,21 +264,30 @@
   @media(max-width:560px){.formcard{padding:32px 22px}}
   .formcard h3{font-size:30px;margin-bottom:6px}
   .formcard > p{margin-bottom:28px;font-size:16px}
-  form{display:grid;gap:18px}
+  form{display:grid;gap:20px}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   @media(max-width:560px){.row2{grid-template-columns:1fr}}
-  label{display:grid;gap:8px;font-size:17px;font-weight:500;color:var(--blue-dk)}
-  label i{color:#d33;font-style:normal;margin-left:4px}
-  input,select,textarea{font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;outline:none;transition:border-color .2s,box-shadow .2s;width:100%}
-  input:focus,select:focus,textarea:focus{border-color:#4a72ad;box-shadow:0 0 0 4px rgba(74,114,173,.15)}
+  .field{display:flex;flex-direction:column;gap:8px;border:0;min-width:0}
+  .field > label,legend{font-size:15px;font-weight:600;color:var(--ink);padding:0}
+  .field i{color:#c0392b;font-style:normal}
+  .opt{font-weight:400;color:var(--muted)}
+  input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:13px 15px;outline:none;transition:border-color .2s,box-shadow .2s,background .2s;width:100%}
+  input::placeholder,textarea::placeholder{color:#9aa7bb}
+  input:hover,select:hover,textarea:hover{border-color:#c4d0e4}
+  input:focus,select:focus,textarea:focus{background:#fff;border-color:#4a72ad;box-shadow:0 0 0 4px rgba(74,114,173,.15)}
+  select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:44px;background:#f7f9fc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%231d3c6e' stroke-width='2'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E") right 14px center/18px no-repeat}
   textarea{min-height:120px;resize:vertical}
-  fieldset{border:0}
-  legend{font-size:17px;font-weight:500;color:var(--blue-dk);margin-bottom:10px}
-  .opts{display:flex;flex-wrap:wrap;gap:10px}
-  .opts label{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font-size:15px;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s}
-  .opts input{width:auto;accent-color:var(--blue)}
-  .opts label:has(input:checked){border-color:#4a72ad;background:#eef3fa}
-  form .btn{width:100%;padding:18px;font-size:18px}
+  legend{margin-bottom:8px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .opt-card{position:relative;cursor:pointer}
+  .opt-card input{position:absolute;opacity:0;width:1px;height:1px}
+  .opt-card span{display:flex;align-items:center;justify-content:center;gap:8px;height:100%;min-height:48px;padding:10px 8px;text-align:center;border:1px solid var(--line);border-radius:10px;background:#f7f9fc;font-size:15px;font-weight:500;color:var(--ink);transition:border-color .2s,background .2s,color .2s}
+  .opt-card span::before{content:"";flex:none;width:16px;height:16px;border-radius:5px;border:1.5px solid #9aa7bb;background:#fff center/11px no-repeat;transition:all .2s}
+  .opt-card:hover span{border-color:#c4d0e4}
+  .opt-card input:checked + span{border-color:#4a72ad;background:#eef3fa;color:var(--blue-dk)}
+  .opt-card input:checked + span::before{background-color:#2c5594;border-color:#2c5594;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='3'%3E%3Cpath d='M5 10.5l3 3 7-7'/%3E%3C/svg%3E")}
+  .opt-card input:focus-visible + span{box-shadow:0 0 0 4px rgba(74,114,173,.2)}
+  form .btn{width:100%;padding:18px;font-size:18px;margin-top:4px}
   .fine{text-align:center;font-size:15px}
 
   /* ---------- Footer ---------- */
@@ -595,31 +604,31 @@
           <input type="hidden" name="form-name" value="contact">
           <p hidden><label>Don't fill this out: <input name="bot-field"></label></p>
           <div class="row2">
-            <label>Your name<i>*</i><input name="name" required autocomplete="name"></label>
-            <label>Business name<input name="business" autocomplete="organization"></label>
+            <div class="field"><label for="f-name">Your name <i>*</i></label><input id="f-name" name="name" required autocomplete="name" placeholder="Jane Smith"></div>
+            <div class="field"><label for="f-biz">Business name</label><input id="f-biz" name="business" autocomplete="organization" placeholder="Smith Plumbing"></div>
           </div>
           <div class="row2">
-            <label>Email<i>*</i><input type="email" name="email" required autocomplete="email"></label>
-            <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel"></label>
+            <div class="field"><label for="f-email">Email <i>*</i></label><input id="f-email" type="email" name="email" required autocomplete="email" placeholder="you@business.com"></div>
+            <div class="field"><label for="f-phone">Phone <span class="opt">(optional)</span></label><input id="f-phone" type="tel" name="phone" autocomplete="tel" placeholder="(302) 555-0123"></div>
           </div>
-          <label>Which plan interests you?<i>*</i>
-            <select name="plan" required>
+          <div class="field"><label for="f-plan">Which plan interests you? <i>*</i></label>
+            <select id="f-plan" name="plan" required>
               <option>Not sure yet – help me choose</option>
               <option>Starter Plan</option>
               <option>Pro Plan</option>
               <option>Elite Plan</option>
             </select>
-          </label>
-          <fieldset>
-            <legend>I'm interested in</legend>
+          </div>
+          <fieldset class="field">
+            <legend>I'm interested in <span class="opt">(pick any)</span></legend>
             <div class="opts">
-              <label><input type="checkbox" name="services" value="Website"> Website</label>
-              <label><input type="checkbox" name="services" value="SEO / AEO"> SEO / AEO</label>
-              <label><input type="checkbox" name="services" value="Google Ads"> Google Ads</label>
-              <label><input type="checkbox" name="services" value="Meta Ads"> Meta Ads</label>
+              <label class="opt-card"><input type="checkbox" name="services" value="Website"><span>Website</span></label>
+              <label class="opt-card"><input type="checkbox" name="services" value="SEO / AEO"><span>SEO / AEO</span></label>
+              <label class="opt-card"><input type="checkbox" name="services" value="Google Ads"><span>Google Ads</span></label>
+              <label class="opt-card"><input type="checkbox" name="services" value="Meta Ads"><span>Meta Ads</span></label>
             </div>
           </fieldset>
-          <label>What are you hoping to achieve?<textarea name="message" placeholder="A few sentences is plenty."></textarea></label>
+          <div class="field"><label for="f-msg">What are you hoping to achieve?</label><textarea id="f-msg" name="message" placeholder="A few sentences is plenty."></textarea></div>
           <button type="submit" class="btn btn-primary">Send My Request <span class="arr">→</span></button>
           <p class="fine">We reply within one business day.</p>
         </form>
@@ -654,7 +663,7 @@
   // Highlight the nav link for the section in view
   const navLinks = [...menu.querySelectorAll('a')];
   const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navLinks.forEach(l => l.classList.toggle('active', l.hash === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
-  navLinks.forEach(l => { const s = document.querySelector(l.hash); if (s) spy.observe(s); });
+  document.querySelectorAll('main section[id]').forEach(sec => spy.observe(sec));
   // Reveal on scroll
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
