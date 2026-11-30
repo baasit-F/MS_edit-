@@ -1,0 +1,24 @@
+# Netlify config: static site, no build step. Publish the repo root.
+[build]
+  publish = "."
+  command = ""
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Redirect www to the apex domain once your domain is connected in Netlify
+[[redirects]]
+  from = "https://www.meridianstudio.org/*"
+  to = "https://meridianstudio.org/:splat"
+  status = 301
+  force = true
