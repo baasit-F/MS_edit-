@@ -61,15 +61,15 @@
   .mono{display:grid;place-items:center;border-radius:50%;background:var(--grad);color:#fff;font:700 22px "Source Serif 4",serif;flex:none}
   .brand b{display:block;font-weight:500;font-size:19px;color:var(--ink);letter-spacing:.02em;line-height:1.1}
   .brand small{display:block;font-size:12px;letter-spacing:.28em;color:var(--ink)}
-  .links{display:flex;gap:34px;font-size:17px;color:var(--muted)}
+  .links{display:flex;gap:30px;font-size:17px;color:var(--muted);white-space:nowrap}
   .links a{position:relative;padding:6px 0;transition:color .2s}
   .links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--blue);transform:scaleX(0);transition:transform .25s}
   .links a:hover,.links a.active{color:var(--blue)}
   .links a:hover::after,.links a.active::after{transform:scaleX(1)}
-  .nav-cta{padding:13px 22px;font-size:16px}
+  .nav-cta{padding:13px 22px;font-size:16px;white-space:nowrap}
   .burger{display:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;place-items:center}
   .burger svg{width:22px;height:22px}
-  @media(max-width:1060px){
+  @media(max-width:1240px){
     .links{display:none}.burger{display:grid}.nav-cta{display:none}
     .links.open{display:flex;position:absolute;top:84px;left:0;right:0;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line);padding:4px 24px 20px;box-shadow:0 20px 30px -20px rgba(14,28,56,.4)}
     .links.open a{padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink)}
@@ -162,6 +162,33 @@
   .combo span{font-size:15px}
   .combo .go{display:flex;align-items:center;border-right:0}
   @media(max-width:1000px){.combo{grid-template-columns:1fr}.combo div{border-right:0;border-bottom:1px solid var(--navy-line)}.combo .go{border-bottom:0}}
+
+  /* ---------- Our Work ---------- */
+  .work{background:var(--mist)}
+  .work-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:56px}
+  @media(max-width:960px){.work-grid{grid-template-columns:1fr}}
+  .case{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+  .case:hover{transform:translateY(-4px);box-shadow:0 30px 50px -34px rgba(14,28,56,.5)}
+  .shot{background:var(--navy);padding:14px 14px 0}
+  .bar{display:flex;align-items:center;gap:6px;padding:0 4px 12px}
+  .bar i{width:10px;height:10px;border-radius:50%;background:#2a4675}
+  .bar span{margin-left:10px;flex:1;font-size:12px;color:var(--muted-dk);background:rgba(255,255,255,.06);border-radius:6px;padding:4px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .shot-img{border-radius:10px 10px 0 0;overflow:hidden;aspect-ratio:16/10}
+  .shot-img img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s ease}
+  .case:hover .shot-img img{transform:scale(1.03)}
+  .case-body{padding:34px 36px 36px;display:flex;flex-direction:column;flex:1}
+  @media(max-width:560px){.case-body{padding:26px 22px}}
+  .case-meta{font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+  .case h3{font-size:28px;margin-bottom:12px}
+  .case-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .case-tags span{font-size:13px;font-weight:500;padding:5px 11px;border-radius:8px;background:var(--mist);color:var(--blue-dk)}
+  .case p{font-size:16px;margin-bottom:18px}
+  .case .ticks{margin:0 0 26px;gap:10px}
+  .case .ticks li{font-size:16px;color:var(--ink)}
+  .case .ticks li::before{background-color:#4a72ad;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='3'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5'/%3E%3C/svg%3E")}
+  .case-link{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:500;color:var(--blue)}
+  .case-link:hover .arr{transform:translateX(4px)}
+  .work-cta{text-align:center;margin-top:48px}
 
   /* ---------- Process ---------- */
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-top:56px;position:relative}
@@ -275,6 +302,7 @@
     <div class="links" id="menu">
       <a href="#services">Services</a>
       <a href="#ads">Google &amp; Meta Ads</a>
+      <a href="#work">Our Work</a>
       <a href="#process">Our Process</a>
       <a href="#pricing">Pricing</a>
       <a href="#about">About Us</a>
@@ -404,6 +432,62 @@
         <div><b>Plain-English reports</b><span>Spend, leads and cost per lead. No vanity dashboards.</span></div>
         <div class="go"><a href="#get-started" class="btn btn-primary">Get a free ads review <span class="arr">→</span></a></div>
       </div>
+    </div>
+  </section>
+
+  <!-- OUR WORK / CASE STUDIES -->
+  <section class="work" id="work">
+    <div class="wrap">
+      <div class="center reveal">
+        <span class="eyebrow">Our Work</span>
+        <h2>Real businesses, real results.</h2>
+        <p class="lead">A look at what we've built for local businesses across Delaware.</p>
+      </div>
+      <div class="work-grid">
+
+        <article class="case reveal">
+          <div class="shot">
+            <div class="bar"><i></i><i></i><i></i><span>techcarecollectibles.com</span></div>
+            <div class="shot-img"><img src="work-techcare.webp" alt="Tech Care Collectibles homepage" width="1200" height="750" loading="lazy"></div>
+          </div>
+          <div class="case-body">
+            <div class="case-meta">Phone Repair &amp; Hobby Shop · Wilmington, DE</div>
+            <h3>Tech Care Collectibles</h3>
+            <div class="case-tags"><span>Website</span><span>Paid Ads</span></div>
+            <p>A two-in-one local shop, with a repair counter in the back and a Pokémon card shop up front, needed a site that sells both without confusing either customer.</p>
+            <ul class="ticks">
+              <li>Bold, on-brand design that leads with both offers</li>
+              <li>Free-quote and directions buttons on every screen</li>
+              <li>Their 4.9★ rating from 218 Google reviews put front and centre</li>
+              <li>Ad campaigns driving local repair enquiries</li>
+            </ul>
+            <!-- RESULTS: add ad campaign numbers here when the report is ready -->
+            <a class="case-link" href="https://techcarecollectibles.com/" target="_blank" rel="noopener">Visit live site <span class="arr">→</span></a>
+          </div>
+        </article>
+
+        <article class="case reveal">
+          <div class="shot">
+            <div class="bar"><i></i><i></i><i></i><span>ecornerstoneco.com</span></div>
+            <div class="shot-img"><img src="work-ecorner.webp" alt="The Estrada's Cornerstone Company homepage" width="1200" height="750" loading="lazy"></div>
+          </div>
+          <div class="case-body">
+            <div class="case-meta">Home Renovation · Bear &amp; Newport, DE</div>
+            <h3>The Estrada's Cornerstone Company</h3>
+            <div class="case-tags"><span>Website</span></div>
+            <p>A family-owned remodeling company needed a website that feels as solid and trustworthy as the work they do in people's homes.</p>
+            <ul class="ticks">
+              <li>Warm, premium design that reflects their craftsmanship</li>
+              <li>Project gallery filtered by bathrooms, kitchens and basements</li>
+              <li>A clear estimate process to build trust before the call</li>
+              <li>Phone and quote buttons always one tap away</li>
+            </ul>
+            <a class="case-link" href="https://ecornerstoneco.com/" target="_blank" rel="noopener">Visit live site <span class="arr">→</span></a>
+          </div>
+        </article>
+
+      </div>
+      <div class="work-cta reveal"><a href="#get-started" class="btn btn-primary">Let's build yours <span class="arr">→</span></a></div>
     </div>
   </section>
 
@@ -544,7 +628,7 @@
         <a href="#top" class="brand"><img src="logo-256.webp" alt="Meridian Studio logo" width="256" height="256"><span><b>MERIDIAN</b><small>STUDIO</small></span></a>
         <p>Websites, SEO and Google &amp; Meta ads for small businesses, with zero upfront risk.</p>
       </div>
-      <div><h4>Explore</h4><ul><li><a href="#services">Services</a></li><li><a href="#ads">Google &amp; Meta Ads</a></li><li><a href="#process">Our Process</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#about">About Us</a></li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="#services">Services</a></li><li><a href="#ads">Google &amp; Meta Ads</a></li><li><a href="#work">Our Work</a></li><li><a href="#process">Our Process</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#about">About Us</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="mailto:hello@meridianstudio.org">hello@meridianstudio.org</a></li><li><a href="#get-started">Book a 15-min call</a></li></ul></div>
     </div>
     <div class="copy"><span>© <span id="yr"></span> Meridian Studio. All rights reserved.</span><span>Web Design · SEO · AEO · Google Ads · Meta Ads</span></div>
