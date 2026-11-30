@@ -2,7 +2,7 @@
 
 Static site with no build step. Files: `index.html`, `thank-you.html`, `404.html`, `netlify.toml`.
 
-**Logo:** save your logo as `logo.png` in the repo root (it is used in the header, hero card, About section, footer and favicon). Until then a placeholder "M" badge is shown.
+**Logo:** `logo.png` (512px master, also used for social previews), `logo-256.webp` (used on the pages), `favicon.png`, `apple-touch-icon.png`.
 
 ## Deploy to Netlify
 1. Netlify → **Add new site → Import an existing project** → pick this GitHub repo and branch.
